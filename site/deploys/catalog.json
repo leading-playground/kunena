@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "default": "kunena",
+  "deploys": [
+    {
+      "id": "kunena",
+      "file": "./kunena.json",
+      "title": "Kunena Forum",
+      "joomla": ["6"]
+    }
+  ]
+}
