@@ -1,6 +1,6 @@
 # How to publish a white-label Kunena demo
 
-[Launch Forum Lab](https://kunena.leading.name/?immediate=1) · [Try focus mode](https://kunena.leading.name/?immediate=1&toolbar=0) · [Inspect the example](https://github.com/leading-playground/kunena/tree/main/site) · [See the workflow](https://github.com/leading-playground/kunena/actions/workflows/fork-pages.yml)
+[Launch Forum Lab](https://kunena.leading.name/) · [Try focus mode](https://kunena.leading.name/?toolbar=0) · [Inspect the example](https://github.com/leading-playground/kunena/tree/main/site) · [See the workflow](https://github.com/leading-playground/kunena/actions/workflows/fork-pages.yml)
 
 Follow these steps to create your own version. The reference repository is [leading-playground/kunena](https://github.com/leading-playground/kunena). The tutorial uses `kunena-demo` as the name of **your** fork. The custom domain is optional. You can finish the demo on the free GitHub Pages address.
 
@@ -11,7 +11,7 @@ Follow these steps to create your own version. The reference repository is [lead
 3. In **Settings → Pages → Build and deployment**, select **GitHub Actions** as the source. The fork already includes [the workflow](../.github/workflows/fork-pages.yml).
 4. Under **Settings → Secrets and variables → Actions → Variables**, choose **New repository variable**. Enter `PLAYGROUND_FORK_PAGES` and set the value to `manual` for this tutorial. Use `true` for automatic publishing on site changes and scheduled checks for new engine builds every four hours.
 
-## 2. Copy the five site files
+## 2. Copy the seven site files
 
 In your new fork, click **Code → HTTPS** and copy the clone URL. Open Bash or Git Bash and run the following commands. Paste the URL when prompted.
 
@@ -21,13 +21,13 @@ git clone "$fork_url" kunena-demo
 cd kunena-demo
 mkdir -p site/assets site/deploys
 source_url=https://raw.githubusercontent.com/leading-playground/kunena/main/site
-for file in playground.json theme.css assets/logo.png deploys/catalog.json deploys/kunena.json; do
+for file in playground.json theme.css assets/logo.png assets/joomla-loader.svg assets/demo.js deploys/catalog.json deploys/kunena.json; do
   curl --fail --location --show-error --silent "$source_url/$file" --output "site/$file" || break
 done
 find site -type f | sort
 ```
 
-Compare the list with the [five files in this fork](../site/). These commands are for a fresh checkout. If you already have a customized `site/` directory, compare the files before replacing anything. To start with the upstream Field Notes example instead, follow the [fork reference](fork-playground.md#publish-the-working-example).
+Compare the list with the [seven files in this fork](../site/). These commands are for a fresh checkout. If you already have a customized `site/` directory, compare the files before replacing anything. To start with the upstream Field Notes example instead, follow the [fork reference](fork-playground.md#publish-the-working-example).
 
 ## 3. Choose the logo, footer and controls
 
@@ -39,7 +39,7 @@ Replace [site/assets/logo.png](../site/assets/logo.png) with a PNG you can publi
 
 In `features`, `editor: false` and `database: false` hide the editor and database viewer. Joomla still uses MariaDB. The default profile keeps the header, footer, theme switch, navigation and About. Omitted switches are on. See [every supported switch](fork-playground.md#configure-the-visitor-interface).
 
-[Focus mode](https://kunena.leading.name/?immediate=1&toolbar=0) hides the bars temporarily. To hide both bars permanently, merge these properties into the existing `features` object, keeping all its other entries.
+[Focus mode](https://kunena.leading.name/?toolbar=0) hides the bars temporarily. To hide both bars permanently, merge these properties into the existing `features` object, keeping all its other entries.
 
 ```json
 {
@@ -52,6 +52,20 @@ In `features`, `editor: false` and `database: false` hide the editor and databas
 ```
 
 About remains available. The build rejects `"credits": false`.
+
+### Use the animated Joomla logo and skip the countdown
+
+The profile sets `features.launchMedia` to `false` to hide the rocket. The stylesheet displays [Joomla’s animated SVG](../site/assets/joomla-loader.svg) from Joomla 6.2.2 and uses the static logo for visitors who prefer reduced motion. Keep the header, navigation, lifecycle and automatic launch enabled for the main demo.
+
+Open [`.github/workflows/fork-pages.yml`](../.github/workflows/fork-pages.yml). Find **Compose, prepare and verify the fork's site**. In its `run` block, add only the middle line below. Match the indentation of the other commands.
+
+```bash
+npm ci --ignore-scripts
+sed -i '/<head>/a\  <script defer src="./site/assets/demo.js"></script>' index.html
+node scripts/build-public-artifact.mjs compose
+```
+
+This edit loads [demo.js](../site/assets/demo.js) in the temporary build copy of the page. The script requests immediate startup and moves Playground’s existing reset button into the navigation group. The first visit still downloads the runtime. To inspect the launch screen, append `?start=0` to your address.
 
 ## 4. Configure the dashboard and the forum
 
@@ -77,7 +91,7 @@ The administrator launch path and the public home page are independent. The exce
 }
 ```
 
-Keep both entries in `configuration.extensions` in order. First the build installs Kunena. The [second package](../examples/kunena-demo/) runs Kunena’s sample installer and creates the built-in forum menu. It also restores two missing sample categories in 7.1.2. The recipe then assigns the **Forum** menu item as the site home. With `defaultmenu` set to `0`, Kunena resolves its own index without hard-coding a Joomla menu ID. The five files you copied already reference both ZIPs and their checksums.
+Keep both entries in `configuration.extensions` in order. First the build installs Kunena. The [second package](../examples/kunena-demo/) runs Kunena’s sample installer and creates the built-in forum menu. It also restores two missing sample categories in 7.1.2. The recipe then assigns the **Forum** menu item as the site home. With `defaultmenu` set to `0`, Kunena resolves its own index without hard-coding a Joomla menu ID. The copied recipe already references both ZIPs and their checksums.
 
 ### Updating the installer
 
@@ -91,11 +105,11 @@ Compare the output with the release digest and the first extension’s `sha256`.
 
 ## 5. Publish and test
 
-From your fork's root, make sure that `origin` points to your account. Review the five files, then push them.
+From your fork's root, make sure that `origin` points to your account. Review the seven files and the publishing workflow. Use a GitHub account with permission to update workflows.
 
 ```bash
 git remote -v
-git add site
+git add site .github/workflows/fork-pages.yml
 git status --short
 git commit -m "Launch Kunena"
 git push origin main
@@ -111,13 +125,15 @@ Click the **Site** globe on the top toolbar. You should see the forum index. Ope
 
 ![The public Kunena index reached through Site](kunena/forum.png)
 
-If an older saved copy opens, try a fresh browser profile. Publishing a new snapshot preserves visitors’ existing local sites.
+Publishing a snapshot preserves visitors’ local sites. To start fresh, click **Reset site** beside **Admin**. Choose **Cancel** to keep changes, or confirm **Reset site** to replace the local files and database and reopen the dashboard. You can leave the rest of your browser data alone.
+
+![The confirmation offers Cancel and Reset site](kunena/confirm.png)
 
 ### How automatic updates work
 
 With `PLAYGROUND_FORK_PAGES=true`, pushes to `site/` trigger a build. Every four hours the [fork workflow](../.github/workflows/fork-pages.yml) also checks for a newly published engine. It verifies the official build and uses matching tools to apply your site files. Compare `upstreamEngine.buildId` in the [demo manifest](https://kunena.leading.name/assets/manifest.json) with `id` in the [official build](https://playground.joomengine.org/build.json).
 
-The fork follows engine updates within its Joomla 6 and PHP 8.4 settings. Keep the two ZIPs under version control in the recipe. Review upstream changes to the workflow and its [selector](../scripts/fork-engine.mjs) when syncing the fork. The publishing job leaves your Git history alone.
+The fork follows engine updates within its Joomla 6 and PHP 8.4 settings. Keep the two ZIPs under version control in the recipe. Review upstream changes to the workflow and its [selector](../scripts/fork-engine.mjs) when syncing the fork. Keep the line that loads `site/assets/demo.js` before composition. The publishing job leaves your Git history alone.
 
 ## 6. Connect your domain
 
@@ -126,8 +142,10 @@ The demo uses [kunena.leading.name](https://kunena.leading.name/). For your own 
 1. [Verify domain ownership](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/verifying-your-custom-domain-for-github-pages) in the GitHub account or organization. In the repository, enter the full hostname under **Settings → Pages → Custom domain** and save it.
 2. At the DNS provider for `leading.name`, the example record is `kunena` of type `CNAME` pointing to `leading-playground.github.io`. Use the owner hostname alone, without a scheme or repository path. In Cloudflare, use **DNS only** while GitHub validates the record and issues its certificate.
 3. Once available, select **Enforce HTTPS**. Run **Publish fork playground** again. The workflow reads the address from Pages unless you supply your own HTTPS `publicUrl`. The upstream root `CNAME` belongs to source builds. Leave it unchanged. The fork builds its own output from Pages settings.
-4. Open the [branded demo](https://kunena.leading.name/?immediate=1) and [focused view](https://kunena.leading.name/?immediate=1&toolbar=0) in fresh sessions. The `immediate=1` parameter skips the countdown. The browser still needs to download and start the runtime.
+4. Open the [branded demo](https://kunena.leading.name/) and [focused view](https://kunena.leading.name/?toolbar=0) in fresh sessions. The demo script skips the countdown automatically. The browser still needs to download and start the runtime.
 
-If the job is skipped, check the variable and the default branch. If the wrong demo opens, verify the committed `site/` folder and try a clean profile. See [fork troubleshooting](fork-playground.md#verify-and-troubleshoot-a-fork) and [GitHub's custom domain guide](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site).
+If the job is skipped, check the variable and the default branch. If the wrong demo opens, verify the committed `site/` folder and use **Reset site**. See [fork troubleshooting](fork-playground.md#verify-and-troubleshoot-a-fork) and [GitHub's custom domain guide](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site).
+
+[Try Store Lab](https://phocacart.leading.name/) · [Compare the Phoca Cart guide](https://github.com/leading-playground/phocacart/blob/main/docs/phocacart.md)
 
 [Return to the demo repository](../README.md) · [Kunena project](https://github.com/Kunena/Kunena-Forum) · [JoomEngine Playground](https://github.com/joomengine/playground)

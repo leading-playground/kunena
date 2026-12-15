@@ -1,19 +1,21 @@
 # Kunena Forum in your browser
 
-[**Open the Kunena demo**](https://kunena.leading.name/?immediate=1) · [Hide the Playground bars](https://kunena.leading.name/?immediate=1&toolbar=0) · [Build your own demo](docs/kunena.md) · [See the five files](site/) · [Check deployment status](https://github.com/leading-playground/kunena/actions/workflows/fork-pages.yml)
+[**Open the Kunena demo**](https://kunena.leading.name/) · [Hide the Playground bars](https://kunena.leading.name/?toolbar=0) · [Build your own demo](docs/kunena.md) · [See the seven files](site/) · [Check deployment status](https://github.com/leading-playground/kunena/actions/workflows/fork-pages.yml)
 
 **Forum Lab** is an independent demonstration of [Kunena Forum](https://github.com/Kunena/Kunena-Forum) on [JoomEngine Playground](https://github.com/joomengine/playground). GitHub Pages hosts the files. Your browser runs its own Joomla 6 site with PHP 8.4 and MariaDB. Each visitor can try the administrator tools without changing anyone else’s forum.
 
 ## Try it in two minutes
 
-1. Open the [demo](https://kunena.leading.name/?immediate=1) in a fresh browser profile. Allow the runtime to download on first use. Joomla may reload once to activate the service worker.
+1. Open the [demo](https://kunena.leading.name/) and watch the animated Joomla logo. Allow the runtime to download on first use. Joomla may reload once to activate the service worker.
 2. Look for **Kunena Forum: Dashboard**. Joomla may ask about statistics. Open **Categories** to see the main section and two sample categories.
 3. Click the **Site** globe in the Playground toolbar. Open **Welcome Mat → Welcome to Kunena!** to read the first discussion. Try **Recent Topics** or **Search**.
-4. Use **Admin** to return to Joomla administration. Click **Forum Lab** in the footer to return to this guide. In the [focused view](https://kunena.leading.name/?immediate=1&toolbar=0), use an edge tab to restore the bars first.
+4. Use **Admin** to return to Joomla administration. Click **Forum Lab** in the footer to return to this guide. In the [focused view](https://kunena.leading.name/?toolbar=0), use an edge tab to restore the bars first.
 
-[![The public forum reached through Site, with the welcome discussion and two categories](docs/kunena/forum.png)](https://kunena.leading.name/?immediate=1)
+[![The public forum reached through Site, with the welcome discussion and two categories](docs/kunena/forum.png)](https://kunena.leading.name/)
 
-This is a browser-local sandbox. Use sample data. A saved session may reopen on the next visit. Use a fresh profile to reproduce the first launch.
+This is a browser-local sandbox. Use sample data. A saved session may reopen on the next visit. Select **Reset site** beside **Admin** and confirm to replace your local files and database with a fresh demo. Other visitors keep their own copies.
+
+[Try Store Lab](https://phocacart.leading.name/) · [Compare the Phoca Cart guide](https://github.com/leading-playground/phocacart/blob/main/docs/phocacart.md)
 
 ## How the demo works
 
@@ -23,11 +25,13 @@ This is a browser-local sandbox. Use sample data. A saved session may reopen on 
 | [catalog.json](site/deploys/catalog.json) | Kunena as the only deployment and the default for Joomla 6 |
 | [kunena.json](site/deploys/kunena.json) | [Kunena 7.1.2](https://github.com/Kunena/Kunena-Forum/releases/tag/7.1.2), [sample installer](examples/kunena-demo/), checksums, administrator launch path and public menus |
 | [logo.png](site/assets/logo.png) | Header icon and favicon from the Kunena installer |
-| [theme.css](site/theme.css) | Logo dimensions and header lettering |
+| [theme.css](site/theme.css) | Logo dimensions, header lettering and the launch screen |
+| [joomla-loader.svg](site/assets/joomla-loader.svg) | Animated Joomla mark from Joomla 6.2.2 |
+| [demo.js](site/assets/demo.js) | Immediate launch and the original reset button beside Admin |
 
 The [walkthrough](docs/kunena.md) follows the demonstration from fork to custom domain. See the [complete white-label reference](docs/fork-playground.md) for every switch and the [deployment guide](deploys/README.md) for more advanced recipes.
 
-With `PLAYGROUND_FORK_PAGES=true`, the [fork workflow](.github/workflows/fork-pages.yml) checks for a new official engine build every four hours and rebuilds on changes to `site/`. Compare `upstreamEngine.buildId` in the [live manifest](https://kunena.leading.name/assets/manifest.json) with `id` in the [official build](https://playground.joomengine.org/build.json). The recipe pins the two extension packages separately.
+With `PLAYGROUND_FORK_PAGES=true`, the [fork workflow](.github/workflows/fork-pages.yml) checks for a new official engine build every four hours and rebuilds on changes to `site/`. Compare `upstreamEngine.buildId` in the [live manifest](https://kunena.leading.name/assets/manifest.json) with `id` in the [official build](https://playground.joomengine.org/build.json). The recipe pins the two extension packages separately. When syncing workflow changes, retain the line loading `demo.js` before composition.
 
 The remaining documentation describes the original JoomEngine project, including its JCB defaults. This fork uses the Kunena configuration above.
 
