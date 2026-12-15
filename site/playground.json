@@ -10,7 +10,7 @@
     "favicon": "assets/logo.png",
     "footer": {
       "company": "Forum Lab", "credit": "Independent Kunena demo",
-      "url": "https://github.com/leading-playground/kunena#readme"
+      "url": "https://github.com/leading-playground/kunena/tree/main/site#readme"
     },
     "colors": {
       "dark": { "header-start": "#101934", "header-end": "#292059", "focus": "#6FF2DE" },

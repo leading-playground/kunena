@@ -1,6 +1,6 @@
 # Forum Lab sample installer
 
-The [Playground recipe](../../site/deploys/kunena.json) installs this small Joomla file extension **after Kunena 7.1.2** in a fresh, single-user CLI installation. No manual installation is needed. The extension has no runtime plugin or public endpoint.
+The [Playground recipe](../deploys/kunena.json) installs this small Joomla file extension **after Kunena 7.1.2** in a fresh, single-user CLI installation. No manual installation is needed. The extension has no runtime plugin or public endpoint.
 
 The installer uses Kunena’s sample data and menu builder. It gives Joomla’s temporary administrator identity to the sample post and restores the console identity immediately afterwards. The Playground importer rotates the administrator account when it creates a visitor’s copy.
 
