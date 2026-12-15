@@ -33,7 +33,7 @@ Compare the list with the [five files in this fork](../site/). These commands ar
 
 Open [site/playground.json](../site/playground.json) in your editor. **Remove the entire `publicUrl` line** when copying this example to your own fork. GitHub Pages will supply your address automatically. The reference fork sets this field to `https://kunena.leading.name/` to keep its canonical address on HTTPS.
 
-Change `brand.name`, `title`, `description` and `productLabel`. Set `brand.footer.company`, `credit` and `url` to your own publisher name, credit and documentation link. Change `configuration.siteName` in [the recipe](../site/deploys/kunena.json) to match.
+Change `brand.name`, `title`, `description` and `productLabel`. Set `brand.footer.company`, `credit` and `url` to your own publisher name, credit and documentation link. Change `configuration.siteName` and `configuration.template.params.siteTitle` in [the recipe](../site/deploys/kunena.json) to match.
 
 Replace [site/assets/logo.png](../site/assets/logo.png) with a PNG you can publish. [site/theme.css](../site/theme.css) gives a square logo a 44 px box. Adjust its width for a wordmark. The sample uses `kunena/images/icons/kunena-logo-110.png` from the media archive inside the [Kunena release package](https://github.com/Kunena/Kunena-Forum/releases/tag/7.1.2).
 
@@ -53,11 +53,33 @@ In `features`, `editor: false` and `database: false` hide the editor and databas
 
 About remains available. The build rejects `"credits": false`.
 
-## 4. Set the installer and first page
+## 4. Configure the dashboard and the forum
 
 [The catalog](../site/deploys/catalog.json) selects the `kunena` recipe for Joomla 6. The matching [recipe](../site/deploys/kunena.json) sets `prebuild` to `true`, so the build installs Kunena and verifies a restored copy. It sets `initialPath` to `/administrator/index.php?option=com_kunena`. Visitors reach Kunena's dashboard inside Joomla while the browser address stays on the demo domain.
 
 ![The Kunena Forum dashboard after the optional Joomla statistics prompt](kunena/dashboard.png)
+
+The administrator launch path and the public home page are independent. The excerpt below shows the menu settings inside `configuration`. Open the [complete recipe](../site/deploys/kunena.json) and find `configuration.menus`. Its first entry makes **Forum** the Joomla home page. Its second entry repurposes the original **Home** link in the main menu as **Recent Topics**.
+
+```json
+{
+  "menus": [
+    {
+      "key": "forum", "title": "Forum", "alias": "forum",
+      "menuType": "kunenamenu", "component": "com_kunena",
+      "view": "home", "query": { "defaultmenu": 0 }, "home": true
+    },
+    {
+      "key": "topics", "title": "Recent Topics", "alias": "home",
+      "component": "com_kunena", "view": "topics", "query": { "mode": "replies" }
+    }
+  ]
+}
+```
+
+Keep both entries in `configuration.extensions` in order. First the build installs Kunena. The [second package](../examples/kunena-demo/) runs Kunena’s sample installer and creates the built-in forum menu. It also restores two missing sample categories in 7.1.2. The recipe then assigns the **Forum** menu item as the site home. With `defaultmenu` set to `0`, Kunena resolves its own index without hard-coding a Joomla menu ID. The five files you copied already reference both ZIPs and their checksums.
+
+### Updating the installer
 
 To upgrade, download the installable package from [Kunena releases](https://github.com/Kunena/Kunena-Forum/releases). Use the asset beginning with `pkg_kunena_v`. The source archives are for developers. For the version used here, run this in the download folder.
 
@@ -65,7 +87,7 @@ To upgrade, download the installable package from [Kunena releases](https://gith
 sha256sum pkg_kunena_v7.1.2_2026-12-08.zip
 ```
 
-Compare the output with the release digest and the recipe's `sha256`. Update the URL and SHA-256 together. For another extension, also change the catalog entry, recipe ID, filename, supported Joomla versions and landing path.
+Compare the output with the release digest and the first extension’s `sha256`. Update the URL and SHA-256 together. Check the sample installer against the new version before publishing. For another component, remove the Kunena sample installer and replace the Kunena menus, catalog entry, recipe ID, filename, supported Joomla versions and landing path.
 
 ## 5. Publish and test
 
@@ -81,9 +103,21 @@ git push origin main
 
 Go to **Actions → Publish fork playground → Run workflow**. Choose `main` and click **Run workflow**. If you chose `true`, the push may already have started the run. Wait for **compose** and **deploy** to pass. Open **Settings → Pages → Visit site** in a fresh browser profile.
 
-Select **Kunena Forum → Categories** and look for **New Category**. Check that **Code** and **DB** are hidden. The footer should take you to your own guide.
+Select **Kunena Forum → Categories**. Look for **Main Forum**, **Welcome Mat** and **Suggestion Box**. Check that **Code** and **DB** are hidden. The footer should take you to your own guide.
 
 ![The Categories screen in the example build](kunena/categories.png)
+
+Click the **Site** globe on the top toolbar. You should see the forum index. Open **Welcome Mat**, select **Welcome to Kunena!** and read the discussion. Try **Recent Topics** and **Search**. Use **Admin** to return to Joomla administration.
+
+![The public Kunena index reached through Site](kunena/forum.png)
+
+If an older saved copy opens, try a fresh browser profile. Publishing a new snapshot preserves visitors’ existing local sites.
+
+### How automatic updates work
+
+With `PLAYGROUND_FORK_PAGES=true`, pushes to `site/` trigger a build. Every four hours the [fork workflow](../.github/workflows/fork-pages.yml) also checks for a newly published engine. It verifies the official build and uses matching tools to apply your site files. Compare `upstreamEngine.buildId` in the [demo manifest](https://kunena.leading.name/assets/manifest.json) with `id` in the [official build](https://playground.joomengine.org/build.json).
+
+The fork follows engine updates within its Joomla 6 and PHP 8.4 settings. Keep the two ZIPs under version control in the recipe. Review upstream changes to the workflow and its [selector](../scripts/fork-engine.mjs) when syncing the fork. The publishing job leaves your Git history alone.
 
 ## 6. Connect your domain
 

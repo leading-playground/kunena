@@ -7,11 +7,11 @@
 ## Try it in two minutes
 
 1. Open the [demo](https://kunena.leading.name/?immediate=1) in a fresh browser profile. Allow the runtime to download on first use. Joomla may reload once to activate the service worker.
-2. Look for **Kunena Forum: Dashboard**. The statistics, sample data and menu prompts are optional.
-3. Open **Kunena Forum → Categories → New Category**. Try the form, then cancel or save it in your browser.
-4. Click **Forum Lab** in the footer to return to this guide. In the [focused view](https://kunena.leading.name/?immediate=1&toolbar=0), use an edge tab to restore the bars first.
+2. Look for **Kunena Forum: Dashboard**. Joomla may ask about statistics. Open **Categories** to see the main section and two sample categories.
+3. Click the **Site** globe in the Playground toolbar. Open **Welcome Mat → Welcome to Kunena!** to read the first discussion. Try **Recent Topics** or **Search**.
+4. Use **Admin** to return to Joomla administration. Click **Forum Lab** in the footer to return to this guide. In the [focused view](https://kunena.leading.name/?immediate=1&toolbar=0), use an edge tab to restore the bars first.
 
-[![Kunena Forum Categories in the Forum Lab build, showing New Category](docs/kunena/categories.png)](https://kunena.leading.name/?immediate=1)
+[![The public forum reached through Site, with the welcome discussion and two categories](docs/kunena/forum.png)](https://kunena.leading.name/?immediate=1)
 
 This is a browser-local sandbox. Use sample data. A saved session may reopen on the next visit. Use a fresh profile to reproduce the first launch.
 
@@ -21,11 +21,13 @@ This is a browser-local sandbox. Use sample data. A saved session may reopen on 
 | --- | --- |
 | [playground.json](site/playground.json) | Custom domain, Forum Lab branding, light and dark colors, footer link, visible tools and PHP version |
 | [catalog.json](site/deploys/catalog.json) | Kunena as the only deployment and the default for Joomla 6 |
-| [kunena.json](site/deploys/kunena.json) | [Kunena 7.1.2](https://github.com/Kunena/Kunena-Forum/releases/tag/7.1.2), the installer checksum, prepared snapshot and administrator landing page |
+| [kunena.json](site/deploys/kunena.json) | [Kunena 7.1.2](https://github.com/Kunena/Kunena-Forum/releases/tag/7.1.2), [sample installer](examples/kunena-demo/), checksums, administrator launch path and public menus |
 | [logo.png](site/assets/logo.png) | Header icon and favicon from the Kunena installer |
 | [theme.css](site/theme.css) | Logo dimensions and header lettering |
 
 The [walkthrough](docs/kunena.md) follows the demonstration from fork to custom domain. See the [complete white-label reference](docs/fork-playground.md) for every switch and the [deployment guide](deploys/README.md) for more advanced recipes.
+
+With `PLAYGROUND_FORK_PAGES=true`, the [fork workflow](.github/workflows/fork-pages.yml) checks for a new official engine build every four hours and rebuilds on changes to `site/`. Compare `upstreamEngine.buildId` in the [live manifest](https://kunena.leading.name/assets/manifest.json) with `id` in the [official build](https://playground.joomengine.org/build.json). The recipe pins the two extension packages separately.
 
 The remaining documentation describes the original JoomEngine project, including its JCB defaults. This fork uses the Kunena configuration above.
 
