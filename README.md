@@ -1,3 +1,37 @@
+# Kunena Forum in your browser
+
+[**Open the Kunena demo**](https://kunena.leading.name/?immediate=1) · [Hide the Playground bars](https://kunena.leading.name/?immediate=1&toolbar=0) · [Build your own demo](docs/kunena.md) · [See the five files](site/) · [Check deployment status](https://github.com/leading-playground/kunena/actions/workflows/fork-pages.yml)
+
+**Forum Lab** is an independent demonstration of [Kunena Forum](https://github.com/Kunena/Kunena-Forum) on [JoomEngine Playground](https://github.com/joomengine/playground). GitHub Pages hosts the files. Your browser runs its own Joomla 6 site with PHP 8.4 and MariaDB. Each visitor can try the administrator tools without changing anyone else’s forum.
+
+## Try it in two minutes
+
+1. Open the [demo](https://kunena.leading.name/?immediate=1) in a fresh browser profile. Allow the runtime to download on first use. Joomla may reload once to activate the service worker.
+2. Look for **Kunena Forum: Dashboard**. The statistics, sample data and menu prompts are optional.
+3. Open **Kunena Forum → Categories → New Category**. Try the form, then cancel or save it in your browser.
+4. Click **Forum Lab** in the footer to return to this guide. In the [focused view](https://kunena.leading.name/?immediate=1&toolbar=0), use an edge tab to restore the bars first.
+
+[![Kunena Forum Categories in the Forum Lab build, showing New Category](docs/kunena/categories.png)](https://kunena.leading.name/?immediate=1)
+
+This is a browser-local sandbox. Use sample data. A saved session may reopen on the next visit. Use a fresh profile to reproduce the first launch.
+
+## How the demo works
+
+| File | What it controls |
+| --- | --- |
+| [playground.json](site/playground.json) | Custom domain, Forum Lab branding, light and dark colors, footer link, visible tools and PHP version |
+| [catalog.json](site/deploys/catalog.json) | Kunena as the only deployment and the default for Joomla 6 |
+| [kunena.json](site/deploys/kunena.json) | [Kunena 7.1.2](https://github.com/Kunena/Kunena-Forum/releases/tag/7.1.2), the installer checksum, prepared snapshot and administrator landing page |
+| [logo.png](site/assets/logo.png) | Header icon and favicon from the Kunena installer |
+| [theme.css](site/theme.css) | Logo dimensions and header lettering |
+
+The [walkthrough](docs/kunena.md) follows the demonstration from fork to custom domain. See the [complete white-label reference](docs/fork-playground.md) for every switch and the [deployment guide](deploys/README.md) for more advanced recipes.
+
+The remaining documentation describes the original JoomEngine project, including its JCB defaults. This fork uses the Kunena configuration above.
+
+<details>
+<summary>Original JoomEngine Playground documentation and credits</summary>
+
 # JoomEngine Playground
 
 Build Joomla extensions with **Joomla Component Builder (JCB)** in your browser.
@@ -1036,3 +1070,5 @@ Joomla mail settings are preserved. Installing an extension and passing
 the integration checks does not prove every workflow of every Joomla extension is
 browser-compatible; exercise the particular component operations you plan to
 demonstrate. Browser storage, WebAssembly memory and CORS still apply.
+
+</details>

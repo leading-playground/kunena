@@ -1,5 +1,7 @@
 # White-label Playground and fork configuration reference
 
+[Try the Kunena demo](https://kunena.leading.name/?immediate=1) · [Follow the Kunena walkthrough](kunena.md) · [View the live example files](../site/)
+
 A fork can launch visitors straight into its own Joomla component, with its own
 deployment choices, branding and tools. Keep these files in a tracked `site/`
 directory. The official JoomEngine build supplies the browser runtime and its
