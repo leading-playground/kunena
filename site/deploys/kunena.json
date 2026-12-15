@@ -7,10 +7,38 @@
   "configuration": {
     "siteName": "Forum Lab",
     "initialPath": "/administrator/index.php?option=com_kunena",
+    "template": {
+      "element": "cassiopeia",
+      "params": { "siteTitle": "Forum Lab" }
+    },
+    "menus": [
+      {
+        "key": "forum",
+        "title": "Forum",
+        "alias": "forum",
+        "menuType": "kunenamenu",
+        "component": "com_kunena",
+        "view": "home",
+        "query": { "defaultmenu": 0 },
+        "home": true
+      },
+      {
+        "key": "topics",
+        "title": "Recent Topics",
+        "alias": "home",
+        "component": "com_kunena",
+        "view": "topics",
+        "query": { "mode": "replies" }
+      }
+    ],
     "extensions": [
       {
         "url": "https://github.com/Kunena/Kunena-Forum/releases/download/7.1.2/pkg_kunena_v7.1.2_2026-12-08.zip",
         "sha256": "8d7c356e7fc8faf089b526ea246928cc1da7a0153a1b1b4ba4cf964cad23cb35"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/leading-playground/kunena/348fea4d5a5a7416aebbcbab33d5f32e5d996460/examples/kunena-demo/forumlab-1.0.0.zip",
+        "sha256": "33f527d6eed9457d42e88395392e897ef1eea65c7c53fffaa28a6c4f3db3bce3"
       }
     ]
   }
