@@ -18,6 +18,7 @@
     }
   },
   "features": {
+    "launchMedia": false,
     "deployments": false, "editor": false, "database": false,
     "phpVersion": false, "joomlaVersion": false, "settings": false,
     "repositoryLinks": false, "guides": false, "backups": false,
