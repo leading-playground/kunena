@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "sync": true,
+  "extensions": [
+    {
+      "deploy": "kunena",
+      "index": 0,
+      "source": {
+        "type": "github",
+        "repository": "Kunena/Kunena-Forum",
+        "asset": "pkg_kunena_v*.zip",
+        "version": "7.1.2"
+      }
+    }
+  ]
+}

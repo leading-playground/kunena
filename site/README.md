@@ -114,13 +114,13 @@ Keep both entries in `configuration.extensions` in order. First the build instal
 
 ### Updating the installer
 
-To upgrade, download the installable package from [Kunena releases](https://github.com/Kunena/Kunena-Forum/releases). Use the asset beginning with `pkg_kunena_v`. The source archives are for developers. For the version used here, run this in the download folder.
+For a manual upgrade, download the installable package from [Kunena releases](https://github.com/Kunena/Kunena-Forum/releases). Use the asset beginning with `pkg_kunena_v`. The source archives are for developers. For the original 7.1.2 example, run this in the download folder.
 
 ```bash
 sha256sum pkg_kunena_v7.1.2_2026-12-08.zip
 ```
 
-Compare the output with the release digest and the first extension’s `sha256`. Update the URL and SHA-256 together. Check the sample installer against the new version before publishing. For another component, remove the Kunena sample installer and replace the Kunena menus, catalog entry, recipe ID, filename, supported Joomla versions and landing path.
+Compare the output with the release digest and the first extension’s `sha256`. Update the URL and SHA-256 together. If you use automatic refresh, also set the matching version in `site/updates.json`. Check the sample installer against the new version before publishing. For another component, remove the Kunena sample installer and replace the Kunena menus, catalog entry, recipe ID, filename, supported Joomla versions and landing path.
 
 ## 5. Publish and test
 
@@ -152,7 +152,11 @@ Publishing a snapshot preserves visitors’ local sites. To start fresh, click *
 
 With `PLAYGROUND_FORK_PAGES=true`, pushes to `site/` trigger a build. Every four hours the [fork workflow](../.github/workflows/fork-pages.yml) also checks for a newly published engine. It verifies the official build and uses matching tools to apply your site files. Compare `upstreamEngine.buildId` in the [demo manifest](https://kunena.leading.name/assets/manifest.json) with `id` in the [official build](https://playground.joomengine.org/build.json).
 
-The fork follows engine updates within its Joomla 6 and PHP 8.4 settings. Keep the two ZIPs under version control in the recipe. Review upstream changes to the workflow and its [selector](../scripts/fork-engine.mjs) when syncing the fork. The publishing job leaves your Git history alone.
+To opt in alongside the six runtime files, copy [site/updates.json](updates.json) and [site/acceptance.json](acceptance.json). With `PLAYGROUND_FORK_PAGES=true`, enable **Refresh fork extensions** and **Sync fork with Playground** once those upstream workflows reach your fork.
+
+The validated baseline is in [packages/](packages/). Builds check the SHA-256 of each archived ZIP and reuse matching demo ZIPs in `site/installer/`. Refresh runs check Kunena’s `pkg_kunena_v` release ZIP on GitHub daily for stable updates. A temporary checkout must restore the demo, show **Kunena Forum: Dashboard** in Admin and **Welcome Mat** on Site, then return to Admin after Reset. Only passing changes reach `main` and trigger publication. A failed candidate leaves the working version in place.
+
+With `"sync": true`, the fork checks upstream `main` every four hours and preserves `site/`. Set `PLAYGROUND_FORK_SYNC=false` to stop scheduled merges. For workflow changes, sync manually or supply the `PLAYGROUND_SYNC_TOKEN` secret with Contents and Workflows write access.
 
 ## 6. Connect your domain
 
