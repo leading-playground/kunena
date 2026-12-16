@@ -33,7 +33,7 @@
     ],
     "extensions": [
       {
-        "url": "https://github.com/Kunena/Kunena-Forum/releases/download/7.1.2/pkg_kunena_v7.1.2_2026-12-08.zip",
+        "url": "https://raw.githubusercontent.com/leading-playground/kunena/9c64495613cbda24ba664f9d4ef389bebe3bfcbc/site/packages/8d7c356e7fc8faf089b526ea246928cc1da7a0153a1b1b4ba4cf964cad23cb35.zip",
         "sha256": "8d7c356e7fc8faf089b526ea246928cc1da7a0153a1b1b4ba4cf964cad23cb35"
       },
       {
