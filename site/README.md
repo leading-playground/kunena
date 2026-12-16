@@ -22,9 +22,9 @@ This is a browser-local sandbox. Use sample data. A saved session may reopen on 
 3. In **Settings → Pages → Build and deployment**, select **GitHub Actions** as the source. The fork already includes [the workflow](../.github/workflows/fork-pages.yml).
 4. Under **Settings → Secrets and variables → Actions → Variables**, choose **New repository variable**. Enter `PLAYGROUND_FORK_PAGES` and set the value to `manual` for this tutorial. Use `true` for automatic publishing on site changes and scheduled checks for new engine builds every four hours.
 
-## 2. Copy the seven site files
+## 2. Copy the six site files
 
-The seven files are the runnable example. This folder also contains the guide, screenshots and installer source. The recipe already points to an immutable installer ZIP. Leave the root README and upstream documentation unchanged.
+The six files are the runnable example. This folder also contains the guide, screenshots and installer source. The recipe already points to an immutable installer ZIP. Leave the root README and upstream documentation unchanged.
 
 In your new fork, click **Code → HTTPS** and copy the clone URL. Open Bash or Git Bash and run the following commands. Paste the URL when prompted.
 
@@ -34,13 +34,13 @@ git clone "$fork_url" kunena-demo
 cd kunena-demo
 mkdir -p site/assets site/deploys
 source_url=https://raw.githubusercontent.com/leading-playground/kunena/main/site
-for file in playground.json theme.css assets/logo.png assets/joomla-loader.svg assets/demo.js deploys/catalog.json deploys/kunena.json; do
+for file in playground.json theme.css assets/logo.png assets/joomla-loader.svg deploys/catalog.json deploys/kunena.json; do
   curl --fail --location --show-error --silent "$source_url/$file" --output "site/$file" || break
 done
 find site -type f | sort
 ```
 
-Compare the list with the [seven runtime files in this fork](./). These commands are for a fresh checkout. If you already have a customized `site/` directory, compare the files before replacing anything. To start with the upstream Field Notes example instead, follow the [fork reference](../docs/fork-playground.md#publish-the-working-example).
+Compare the list with the [six runtime files in this fork](./). These commands are for a fresh checkout. If you already have a customized `site/` directory, compare the files before replacing anything. To start with the upstream Field Notes example instead, follow the [fork reference](../docs/fork-playground.md#publish-the-working-example).
 
 ## 3. Choose the logo, footer and controls
 
@@ -70,15 +70,21 @@ About remains available. The build rejects `"credits": false`.
 
 The profile sets `features.launchMedia` to `false` to hide the rocket. The stylesheet displays [Joomla’s animated SVG](./assets/joomla-loader.svg) from Joomla 6.2.2 and uses the static logo for visitors who prefer reduced motion. Keep the header, navigation, lifecycle and automatic launch enabled for the main demo.
 
-Open [`.github/workflows/fork-pages.yml`](../.github/workflows/fork-pages.yml). Find **Compose, prepare and verify the fork's site**. In its `run` block, add only the middle line below. Match the indentation of the other commands.
+Keep the upstream publishing workflow unchanged. In [site/playground.json](./playground.json), use the existing `defaults` object. This example keeps PHP 8.4.
 
-```bash
-npm ci --ignore-scripts
-sed -i '/<head>/a\  <script defer src="./site/assets/demo.js"></script>' index.html
-node scripts/build-public-artifact.mjs compose
+```json
+{
+  "defaults": {
+    "phpVersion": "8.4",
+    "immediate": true,
+    "toolbarReset": true
+  }
+}
 ```
 
-This edit loads [demo.js](./assets/demo.js) in the temporary build copy of the page. The script requests immediate startup and moves Playground’s existing reset button into the navigation group. This one command is the only difference to an existing upstream file. Retain it when you sync changes to the workflow. The first visit still downloads the runtime. To inspect the launch screen, append `?start=0` to your address.
+With automatic launch enabled, `immediate` skips the countdown. The first visit still downloads the runtime. Append `?start=0` to inspect the launch screen or `?immediate=0` to restore the countdown for one visit.
+
+`toolbarReset` places **Reset site** beside **Admin**. Keep `header`, `navigation` and `lifecycle` enabled for that control. Reset asks for confirmation before replacing the visitor’s local files and database.
 
 ## 4. Configure the dashboard and the forum
 
@@ -118,11 +124,11 @@ Compare the output with the release digest and the first extension’s `sha256`.
 
 ## 5. Publish and test
 
-From your fork's root, make sure that `origin` points to your account. Review the seven files and the publishing workflow. Use a GitHub account with permission to update workflows.
+From your fork's root, make sure that `origin` points to your account. Review the six site files before publishing.
 
 ```bash
 git remote -v
-git add site .github/workflows/fork-pages.yml
+git add site
 git status --short
 git commit -m "Launch Kunena"
 git push origin main
@@ -146,7 +152,7 @@ Publishing a snapshot preserves visitors’ local sites. To start fresh, click *
 
 With `PLAYGROUND_FORK_PAGES=true`, pushes to `site/` trigger a build. Every four hours the [fork workflow](../.github/workflows/fork-pages.yml) also checks for a newly published engine. It verifies the official build and uses matching tools to apply your site files. Compare `upstreamEngine.buildId` in the [demo manifest](https://kunena.leading.name/assets/manifest.json) with `id` in the [official build](https://playground.joomengine.org/build.json).
 
-The fork follows engine updates within its Joomla 6 and PHP 8.4 settings. Keep the two ZIPs under version control in the recipe. Review upstream changes to the workflow and its [selector](../scripts/fork-engine.mjs) when syncing the fork. Keep the line that loads `site/assets/demo.js` before composition. The publishing job leaves your Git history alone.
+The fork follows engine updates within its Joomla 6 and PHP 8.4 settings. Keep the two ZIPs under version control in the recipe. Review upstream changes to the workflow and its [selector](../scripts/fork-engine.mjs) when syncing the fork. The publishing job leaves your Git history alone.
 
 ## 6. Connect your domain
 
@@ -155,7 +161,7 @@ The demo uses [kunena.leading.name](https://kunena.leading.name/). For your own 
 1. [Verify domain ownership](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/verifying-your-custom-domain-for-github-pages) in the GitHub account or organization. In the repository, enter the full hostname under **Settings → Pages → Custom domain** and save it.
 2. At the DNS provider for `leading.name`, the example record is `kunena` of type `CNAME` pointing to `leading-playground.github.io`. Use the owner hostname alone, without a scheme or repository path. In Cloudflare, use **DNS only** while GitHub validates the record and issues its certificate.
 3. Once available, select **Enforce HTTPS**. Run **Publish fork playground** again. The workflow reads the address from Pages unless you supply your own HTTPS `publicUrl`. The upstream root `CNAME` belongs to source builds. Leave it unchanged. The fork builds its own output from Pages settings.
-4. Open the [branded demo](https://kunena.leading.name/) and [focused view](https://kunena.leading.name/?toolbar=0) in fresh sessions. The demo script skips the countdown automatically. The browser still needs to download and start the runtime.
+4. Open the [branded demo](https://kunena.leading.name/) and [focused view](https://kunena.leading.name/?toolbar=0) in fresh sessions. The profile skips the countdown automatically. The browser still needs to download and start the runtime.
 
 If the job is skipped, check the variable and the default branch. If the wrong demo opens, verify the committed `site/` folder and use **Reset site**. See [fork troubleshooting](../docs/fork-playground.md#verify-and-troubleshoot-a-fork) and [GitHub's custom domain guide](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site).
 
