@@ -1,0 +1,12 @@
+{
+  "placement": "both",
+  "extensions": [
+    {
+      "deploy": "kunena",
+      "index": 0,
+      "name": "Kunena",
+      "url": "https://github.com/Kunena/Kunena-Forum/releases/download/7.1.2/pkg_kunena_v7.1.2_2026-12-08.zip",
+      "sha256": "8d7c356e7fc8faf089b526ea246928cc1da7a0153a1b1b4ba4cf964cad23cb35"
+    }
+  ]
+}
