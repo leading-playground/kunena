@@ -9,7 +9,7 @@
         "type": "github",
         "repository": "Kunena/Kunena-Forum",
         "asset": "pkg_kunena_v*.zip",
-        "version": "7.1.2"
+        "version": "7.1.3"
       }
     }
   ]
